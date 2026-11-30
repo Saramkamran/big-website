@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import Preloader from '../components/Preloader.astro';
 
 interface Props {
   title?: string;
@@ -33,18 +32,6 @@ const {
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <!-- Preloader: home page only, once per browser session. Runs before first paint so
-         nothing flashes; without JS the overlay stays hidden so the site is never blocked. -->
-    <script is:inline>
-      (function () {
-        try {
-          if (location.pathname === '/' && !sessionStorage.getItem('bigPreloaderSeen')) {
-            document.documentElement.classList.add('preloader-on');
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <noscript><style>#preloader { display: none !important; }</style></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -54,7 +41,6 @@ const {
     <title>{title}</title>
   </head>
   <body class="font-sans antialiased">
-    <Preloader />
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:px-4 focus:py-2 focus:bg-acid focus:text-ink">
       Skip to main content
     </a>
