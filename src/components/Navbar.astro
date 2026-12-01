@@ -1,6 +1,7 @@
 ---
 // TODO page not created yet
 const journalHref = '/the-blackstone-journal';
+const isLeadership = ['/leadership', '/leadership/'].includes(Astro.url.pathname);
 ---
 
 <header id="site-header" class="sticky top-0 z-50 bg-ink border-b-2 border-ink" style="height: var(--header-h);">
@@ -11,18 +12,18 @@ const journalHref = '/the-blackstone-journal';
   -->
   <div class="w-full h-full flex items-center px-6 min-[900px]:pl-10 min-[900px]:pr-10">
     <!-- Logo — the metallic BLACKSTONE ISLAMIC GLOBAL wordmark (3:1). The file is
-         a JPEG with an opaque black background, so global.css blends it with
-         `mix-blend-mode: screen` to drop that black into the ink bar. -->
+         a transparent PNG; global.css still blends it with
+         `mix-blend-mode: screen`. -->
     <a
       href="/"
       class="site-logo flex flex-shrink-0 items-center h-full no-underline mr-6"
       aria-label="Blackstone Islamic Global — Home"
     >
       <img
-        src="/images/big-logo.jpg"
+        src="/images/big-logo.png"
         alt="Blackstone Islamic Global"
-        width="1600"
-        height="533"
+        width="2172"
+        height="724"
         class="site-logo-img block w-auto"
       />
     </a>
@@ -44,7 +45,8 @@ const journalHref = '/the-blackstone-journal';
         </button>
       </div>
       <a href="/about" class="nav-link">Our Firm</a>
-      <a href="/contact" class="nav-link">Contact</a>
+      <a href="/leadership" class="nav-link" aria-current={isLeadership ? 'page' : undefined}>Leadership</a>
+      <a href="/contact" class="nav-link">Let’s Engage</a>
     </nav>
 
     <!-- Right cluster — secondary links (and the mobile hamburger) -->
@@ -131,11 +133,6 @@ const journalHref = '/the-blackstone-journal';
               class="inline-flex items-center border border-ink px-4 py-2 font-sans text-xs font-semibold text-ink hover:bg-ink hover:text-white transition-colors"
             >
               Explore Our Businesses
-            </a>
-          </div>
-          <div class="mt-8 pt-6 border-t border-line">
-            <a href="/about" class="font-sans text-xs font-semibold text-ink hover:text-stone transition-colors flex items-center gap-1">
-              About BIG <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </a>
           </div>
         </div>
@@ -247,7 +244,7 @@ const journalHref = '/the-blackstone-journal';
               <li><a href="https://www.cdcaccess.com.pk/#/login" target="_blank" rel="noopener noreferrer" class="mega-link">CDC</a></li>
               <li><a href="https://uis.nccpl.com.pk/" target="_blank" rel="noopener noreferrer" class="mega-link">NCCPL</a></li>
               <li><a href="https://www.sbp.org.pk/" target="_blank" rel="noopener noreferrer" class="mega-link">SBP</a></li>
-              <li><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" class="mega-link">TradingView</a></li>
+              <li><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" class="mega-link">Tradingview.com</a></li>
               <li><a href="https://www.investing.com/markets/" target="_blank" rel="noopener noreferrer" class="mega-link">Investing.com</a></li>
             </ul>
           </div>
@@ -271,7 +268,7 @@ const journalHref = '/the-blackstone-journal';
             <ul class="space-y-3">
               <li><a href="https://www.bloomberg.com" target="_blank" rel="noopener noreferrer" class="mega-link">Bloomberg</a></li>
               <li><a href="https://www.reuters.com/" target="_blank" rel="noopener noreferrer" class="mega-link">Reuters</a></li>
-              <li><a href="https://www.wsj.com/" target="_blank" rel="noopener noreferrer" class="mega-link">Wall Street Journal</a></li>
+              <li><a href="https://www.wsj.com/" target="_blank" rel="noopener noreferrer" class="mega-link">The Wall Street Journal</a></li>
               <li><a href="https://www.economist.com/" target="_blank" rel="noopener noreferrer" class="mega-link">The Economist</a></li>
               <li><a href="https://www.brecorder.com/" target="_blank" rel="noopener noreferrer" class="mega-link">Business Recorder</a></li>
             </ul>
@@ -370,7 +367,8 @@ const journalHref = '/the-blackstone-journal';
         </div>
       </div>
       <a href="/about" class="block py-4 font-sans text-base font-semibold text-ink border-b border-line">Our Firm</a>
-      <a href="/contact" class="block py-4 font-sans text-base font-semibold text-ink border-b border-line">Contact</a>
+      <a href="/leadership" class="block py-4 font-sans text-base font-semibold text-ink border-b border-line" aria-current={isLeadership ? 'page' : undefined}>Leadership</a>
+      <a href="/contact" class="block py-4 font-sans text-base font-semibold text-ink border-b border-line">Let’s Engage</a>
 
       <!-- Secondary / utility links (same order as the desktop right cluster) -->
       <a href={journalHref} class="block py-4 font-sans text-base font-semibold text-ink border-b border-line">The Blackstone Journal</a>
@@ -411,7 +409,7 @@ const journalHref = '/the-blackstone-journal';
               <li><a href="https://www.cdcaccess.com.pk/#/login" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">CDC</a></li>
               <li><a href="https://uis.nccpl.com.pk/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">NCCPL</a></li>
               <li><a href="https://www.sbp.org.pk/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">SBP</a></li>
-              <li><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">TradingView</a></li>
+              <li><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">Tradingview.com</a></li>
               <li><a href="https://www.investing.com/markets/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">Investing.com</a></li>
             </ul>
           </div>
@@ -434,7 +432,7 @@ const journalHref = '/the-blackstone-journal';
             <ul class="space-y-2 pl-2">
               <li><a href="https://www.bloomberg.com" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">Bloomberg</a></li>
               <li><a href="https://www.reuters.com/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">Reuters</a></li>
-              <li><a href="https://www.wsj.com/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">Wall Street Journal</a></li>
+              <li><a href="https://www.wsj.com/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">The Wall Street Journal</a></li>
               <li><a href="https://www.economist.com/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">The Economist</a></li>
               <li><a href="https://www.brecorder.com/" target="_blank" rel="noopener noreferrer" class="mobile-sub-link">Business Recorder</a></li>
             </ul>
@@ -515,6 +513,14 @@ const journalHref = '/the-blackstone-journal';
   }
   .mobile-sub-link {
     @apply block font-sans text-sm text-ink/70 hover:text-ink py-1 transition-colors;
+  }
+
+  /* The extra Leadership link needs tighter spacing just above the desktop breakpoint. */
+  @media (min-width: 900px) and (max-width: 1099px) {
+    #site-header > div:first-child { padding-inline: 16px; }
+    .nav-link { padding-inline: 5px; font-size: 13px; }
+    .site-logo { margin-right: 8px; }
+    .site-logo-img { height: 34px; }
   }
 
   /* ── Brand logo ─────────────────────────────────────────────────────────
