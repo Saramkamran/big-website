@@ -13,10 +13,10 @@
         <div class="footer-brand">
           <a href="/" class="inline-flex items-center gap-2 mb-6" aria-label="Blackstone Islamic Global — Home">
             <img
-              src="/images/big-logo.png"
+              src="/images/big-logo-transparent.png"
               alt="Blackstone Islamic Global"
-              width="2172"
-              height="724"
+              width="1000"
+              height="261"
               class="footer-logo block"
               loading="lazy"
             />
@@ -126,10 +126,6 @@
     /* Viewport-based cap (not 100%): its parent link shrink-wraps to the logo, so a
        percentage here would be circular and shave the logo by its own inset. */
     max-width: calc(100vw - 2 * var(--nav-pad-x));
-    /* The PNG carries ~5.43% of empty margin on its left, so its visible
-       lettering starts inside the box. Pull the box left by that inset so the
-       VISIBLE edge lands where the block's content starts. */
-    margin-left: calc(-0.0543 * var(--footer-logo-w));
   }
 
   /* ── Brand block alignment ────────────────────────────────────────────

@@ -78,7 +78,7 @@ Combining deep sector expertise, strong industry relationships, and a track reco
         <h1 class="hero-h1-md">
           Your Wealth | Your Legacy | Your Terms
         </h1>
-        <p class="hero-sub">
+        <p class="hero-sub pw-hero-sub">
           We steward your wealth towards lasting security and a satisfying legacy
         </p>
         <Button variant="acid" href="#wealth-planning">Explore What We Do</Button>
@@ -92,3 +92,21 @@ Combining deep sector expertise, strong industry relationships, and a track reco
   <ServiceAlternating services={services} />
 
 </BaseLayout>
+
+<style>
+  @media (min-width: 768px) {
+    .hero-content.service-hero p.hero-sub.hero-sub.pw-hero-sub {
+      max-width: none;
+      width: max-content;
+      white-space: nowrap;
+      text-wrap: nowrap;
+      text-align: left;
+    }
+  }
+  @media (max-width: 767px) {
+    .hero-content.service-hero p.hero-sub.hero-sub.pw-hero-sub {
+      white-space: normal;
+      max-width: 100%;
+    }
+  }
+</style>

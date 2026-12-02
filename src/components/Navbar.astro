@@ -1,6 +1,6 @@
 ---
 // TODO page not created yet
-const journalHref = '/the-blackstone-journal';
+const journalHref = 'https://www.linkedin.com/in/husnain-yasin/';
 const isLeadership = ['/leadership', '/leadership/'].includes(Astro.url.pathname);
 ---
 
@@ -20,10 +20,10 @@ const isLeadership = ['/leadership', '/leadership/'].includes(Astro.url.pathname
       aria-label="Blackstone Islamic Global — Home"
     >
       <img
-        src="/images/big-logo.png"
+        src="/images/big-logo-transparent.png"
         alt="Blackstone Islamic Global"
-        width="2172"
-        height="724"
+        width="1000"
+        height="261"
         class="site-logo-img block w-auto"
       />
     </a>
@@ -52,7 +52,7 @@ const isLeadership = ['/leadership', '/leadership/'].includes(Astro.url.pathname
     <!-- Right cluster — secondary links (and the mobile hamburger) -->
     <div class="ml-auto flex items-center gap-2 h-full">
       <nav class="hidden min-[900px]:flex items-center h-full" aria-label="Utility navigation">
-        <a href={journalHref} class="nav-link whitespace-nowrap">The Blackstone Journal</a>
+        <a href={journalHref} class="nav-link whitespace-nowrap" target="_blank" rel="noopener noreferrer" aria-label="The Blackstone Journal (opens LinkedIn in a new tab)">The Blackstone Journal</a>
         <div class="relative group" id="coaching-menu-container">
           <button
             id="coaching-btn"
@@ -371,7 +371,7 @@ const isLeadership = ['/leadership', '/leadership/'].includes(Astro.url.pathname
       <a href="/contact" class="block py-4 font-sans text-base font-semibold text-ink border-b border-line">Let’s Engage</a>
 
       <!-- Secondary / utility links (same order as the desktop right cluster) -->
-      <a href={journalHref} class="block py-4 font-sans text-base font-semibold text-ink border-b border-line">The Blackstone Journal</a>
+      <a href={journalHref} class="block py-4 font-sans text-base font-semibold text-ink border-b border-line" target="_blank" rel="noopener noreferrer" aria-label="The Blackstone Journal (opens LinkedIn in a new tab)">The Blackstone Journal</a>
       <div>
         <button
           id="mobile-coaching-btn"
@@ -520,7 +520,7 @@ const isLeadership = ['/leadership', '/leadership/'].includes(Astro.url.pathname
     #site-header > div:first-child { padding-inline: 16px; }
     .nav-link { padding-inline: 5px; font-size: 13px; }
     .site-logo { margin-right: 8px; }
-    .site-logo-img { height: 34px; }
+    .site-logo-img { width: 102px; height: auto; margin-left: 5.5px; }
   }
 
   /* ── Brand logo ─────────────────────────────────────────────────────────
@@ -528,14 +528,16 @@ const isLeadership = ['/leadership', '/leadership/'].includes(Astro.url.pathname
      comfortable margin and makes the second line ("ISLAMIC GLOBAL") genuinely
      readable rather than a smudge. 52px tall => ~156px wide. */
   .site-logo-img {
-    height: 52px;
+    width: 156px;
+    height: auto;
+    margin-left: 8.5px; /* keeps the visible left edge where the old padded file put it */
     /* No drop-shadow here: the bar is black, and global.css applies a faint
        white glow (#site-header .site-logo-img) so the mark's dark outlines
        have something to separate from. Keeping a dark shadow too would just
        fight that rule. */
   }
   @media (max-width: 899px) {
-    .site-logo-img { height: 40px; }
+    .site-logo-img { width: 120px; height: auto; margin-left: 6.5px; }
   }
 </style>
 
